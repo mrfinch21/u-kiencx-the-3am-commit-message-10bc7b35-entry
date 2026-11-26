@@ -17,3 +17,6 @@ if (LINE.length < 1 || LINE.length > 139) {
   throw new Error(`line must be 1-139 characters, got ${LINE.length}`);
 }
 writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+// Report what was written so a run's output shows the entry stayed in
+// gate range (1-139 characters) without re-reading the file.
+console.log(`wrote ${LINE.length}-character entry to ${join(outDir, "entry.txt")}`);
